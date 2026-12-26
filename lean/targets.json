@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "db697bc186759da6cacadb9628c180e0ef62787bf67f051d2e6c21e4c2915490",
-      "source": {
-        "revision": "0ebdeec89ab9b9f4695ae3c19042a5a479baa9c1",
-        "path": "README.md",
-        "sha256": "85ca410572ec415e270e3eeef543f5cf0f5d06824a5fcc251180018339174c26",
-        "authors": [
-          "Pang Ern"
-        ],
-        "locator": "Pang Ern, OEIS A395338, revision forty one, lines two through five, the initial twenty entries through the last printed prime.",
-        "prior_credit": "Pang Ern listed the twenty terms in revision eighteen. M. F. Hasler clarified the allowed order and excluded padded endings. Giovanni Resta tabulated the related sequence of Patrick De Geest."
-      },
       "reading": {
         "en": {
           "statement": "The primes $p\\le109860000049$ for which $p^2$ splits in decimal into two different nonzero squares are exactly the following twenty primes.\n\n$$\\begin{gathered}7,13,19,41,223,487,1201,1301,18493,32009,\\\\110237,282001,1039681,2380531,96799849,\\\\1012639687,4999900001,19976430247,\\\\20544050201,109860000049.\\end{gathered}$$",
@@ -35,7 +23,43 @@
           "title": "平方能拆成两个不同非零平方数的前二十个素数",
           "value": "逐个检查切法只能确认各项合格。要验证这段初值，还要排除区间内所有未列出的素数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The final listed prime is included. Zero and one are excluded by primality. The list is increasing. Each value qualifies even if more than one split works.",
+        "correspondence": {
+          "conclusion": "For every number at most the endpoint, the predicate holds exactly when the number occurs in the displayed list.",
+          "correspondence": "Positive roots give exactly nonzero natural squares. The exponent of ten is the number of digits of the right square, so that ordinary decimal division recovers the two displayed squares with no padding. The two square values must differ. Only the prime is counted.",
+          "definitions": "The original prime and both square roots range over natural numbers. Both roots are positive. The decimal length is that of the second square. It determines the power of ten shifting the first square.",
+          "hypotheses": "A prime $p$ qualifies if the usual decimal expansion of $p^2$ can be cut once into two different positive perfect squares. Neither block may start with zero. The larger square may occur on either side. One successful cut suffices and each prime counts once.",
+          "reviewer": "site-review-e1TTwzI2rPsUu28pH_yerRiZu0BPHp4OgdobU7ReDdc",
+          "scope": "The final listed prime is included. Zero and one are excluded by primality. The list is increasing. Each value qualifies even if more than one split works.",
+          "source_statement": "The primes $p\\le109860000049$ for which $p^2$ splits in decimal into two different nonzero squares are exactly the following twenty primes.\n\n$$\\begin{gathered}7,13,19,41,223,487,1201,1301,18493,32009,\\\\110237,282001,1039681,2380531,96799849,\\\\1012639687,4999900001,19976430247,\\\\20544050201,109860000049.\\end{gathered}$$"
+        },
+        "dependencies": "Primality, decimal digits, natural powers, order and finite list membership.",
+        "domains": "The original prime and both square roots range over natural numbers. Both roots are positive. The decimal length is that of the second square. It determines the power of ten shifting the first square.",
+        "evidence": {
+          "audit_sha256": "cd37d07418787fd93231ec6cb0f4ed38453f78a77a1652f671cb1e5a67983e90",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54aa36a3b02e0e23973d5324ec9e10c3982fc1b5c7d4f9a5fcc9d9a9f97cdf49"
+        },
+        "nonvacuity": "The primes seven and thirteen have splits with the smaller square first and last respectively.",
+        "preparer": "site-publication-0ebdeec89ab9b9f4695ae3c19042a5a479baa9c1",
+        "reviewer": "site-review-e1TTwzI2rPsUu28pH_yerRiZu0BPHp4OgdobU7ReDdc",
+        "source_sha256": "85ca410572ec415e270e3eeef543f5cf0f5d06824a5fcc251180018339174c26",
+        "target_digest": "db697bc186759da6cacadb9628c180e0ef62787bf67f051d2e6c21e4c2915490"
+      },
+      "source": {
+        "authors": [
+          "Pang Ern"
+        ],
+        "locator": "Pang Ern, OEIS A395338, revision forty one, lines two through five, the initial twenty entries through the last printed prime.",
+        "path": "README.md",
+        "prior_credit": "Pang Ern listed the twenty terms in revision eighteen. M. F. Hasler clarified the allowed order and excluded padded endings. Giovanni Resta tabulated the related sequence of Patrick De Geest.",
+        "revision": "0ebdeec89ab9b9f4695ae3c19042a5a479baa9c1",
+        "sha256": "85ca410572ec415e270e3eeef543f5cf0f5d06824a5fcc251180018339174c26"
+      },
+      "state": "ready",
+      "target_digest": "db697bc186759da6cacadb9628c180e0ef62787bf67f051d2e6c21e4c2915490"
     }
   }
 }
