@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Primes",
+      "id": "prime",
+      "lean_fragment": "Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose square",
+      "id": "original",
+      "lean_fragment": "p ^ 2 =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly 2",
+      "id": "blocks",
+      "lean_fragment": "∃ a b : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonzero",
+      "id": "positive",
+      "lean_fragment": "0 < a ∧ 0 < b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct",
+      "id": "unequal",
+      "lean_fragment": "a ^ 2 ≠ b ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "concatenation",
+      "id": "decimal",
+      "lean_fragment": "a ^ 2 * 10 ^ (Nat.digits 10 (b ^ 2)).length + b ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "109860000049",
+      "id": "limit",
+      "lean_fragment": "p ≤ 109860000049",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7,13,19,41",
+      "id": "exact",
+      "lean_fragment": "pangSplitPrime p ↔ p ∈",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7,13,19,41,223,487,1201,1301,18493,32009",
+      "id": "start",
+      "lean_fragment": "7, 13, 19, 41, 223, 487, 1201, 1301, 18493, 32009",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "110237,282001,1039681",
+      "id": "middle",
+      "lean_fragment": "110237, 282001, 1039681",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2380531,96799849,1012639687,4999900001",
+      "id": "next",
+      "lean_fragment": "2380531, 96799849, 1012639687, 4999900001",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "19976430247,20544050201",
+      "id": "last",
+      "lean_fragment": "19976430247, 20544050201, 109860000049",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0ebdeec89ab9b9f4695ae3c19042a5a479baa9c1",
+  "reading": {
+    "en": {
+      "contribution": "A check of the individual cuts leaves open whether any intervening prime was missed. This finite claim also asks for every exclusion through the endpoint.",
+      "credit": "Pang Ern listed the twenty terms in revision eighteen. M. F. Hasler clarified the allowed order and excluded padded endings. Giovanni Resta tabulated the related sequence of Patrick De Geest.",
+      "motivation": "The square of seven splits into four and nine. The square of thirteen splits into sixteen and nine. Which other primes belong before the last printed term?",
+      "statement": "The primes $p\\le109860000049$ for which $p^2$ splits in decimal into two different nonzero squares are exactly the following twenty primes.\n\n$$\\begin{gathered}7,13,19,41,223,487,1201,1301,18493,32009,\\\\110237,282001,1039681,2380531,96799849,\\\\1012639687,4999900001,19976430247,\\\\20544050201,109860000049.\\end{gathered}$$",
+      "title": "The first twenty primes whose squares split into two different nonzero squares"
+    },
+    "zh": {
+      "contribution": "逐个检查切法只能确认各项合格。要验证这段初值，还要排除区间内所有未列出的素数。",
+      "credit": "Pang Ern 在第十八次修订中列出这二十项。M. F. Hasler 澄清了两段的顺序及前导零限制。Giovanni Resta 为 Patrick De Geest 的相关数列编制了数表。",
+      "motivation": "七的平方能切成四和九，十三的平方能切成十六和九。在数表末项之前，还有哪些素数应列入表中？",
+      "statement": "在不超过 $109860000049$ 的素数中，平方的十进制写法能拆成两个不同非零平方数的，恰为下面二十个素数。\n\n$$\\begin{gathered}7,13,19,41,223,487,1201,1301,18493,32009,\\\\110237,282001,1039681,2380531,96799849,\\\\1012639687,4999900001,19976430247,\\\\20544050201,109860000049.\\end{gathered}$$",
+      "title": "平方能拆成两个不同非零平方数的前二十个素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-092921-F162-PangPrimeSquareSplitInitialList",
+  "review_scope": {
+    "boundary_cases": "The final listed prime is included. Zero and one are excluded by primality. The list is increasing. Each value qualifies even if more than one split works.",
+    "correspondence": {
+      "conclusion": "For every number at most the endpoint, the predicate holds exactly when the number occurs in the displayed list.",
+      "correspondence": "Positive roots give exactly nonzero natural squares. The exponent of ten is the number of digits of the right square, so that ordinary decimal division recovers the two displayed squares with no padding. The two square values must differ. Only the prime is counted.",
+      "definitions": "The original prime and both square roots range over natural numbers. Both roots are positive. The decimal length is that of the second square. It determines the power of ten shifting the first square.",
+      "hypotheses": "A prime $p$ qualifies if the usual decimal expansion of $p^2$ can be cut once into two different positive perfect squares. Neither block may start with zero. The larger square may occur on either side. One successful cut suffices and each prime counts once.",
+      "reviewer": "site-review-e1TTwzI2rPsUu28pH_yerRiZu0BPHp4OgdobU7ReDdc",
+      "scope": "The final listed prime is included. Zero and one are excluded by primality. The list is increasing. Each value qualifies even if more than one split works.",
+      "source_statement": "The primes $p\\le109860000049$ for which $p^2$ splits in decimal into two different nonzero squares are exactly the following twenty primes.\n\n$$\\begin{gathered}7,13,19,41,223,487,1201,1301,18493,32009,\\\\110237,282001,1039681,2380531,96799849,\\\\1012639687,4999900001,19976430247,\\\\20544050201,109860000049.\\end{gathered}$$"
+    },
+    "dependencies": "Primality, decimal digits, natural powers, order and finite list membership.",
+    "domains": "The original prime and both square roots range over natural numbers. Both roots are positive. The decimal length is that of the second square. It determines the power of ten shifting the first square.",
+    "nonvacuity": "The primes seven and thirteen have splits with the smaller square first and last respectively.",
+    "preparer": "site-publication-0ebdeec89ab9b9f4695ae3c19042a5a479baa9c1",
+    "reviewer": "site-review-e1TTwzI2rPsUu28pH_yerRiZu0BPHp4OgdobU7ReDdc",
+    "source_sha256": "85ca410572ec415e270e3eeef543f5cf0f5d06824a5fcc251180018339174c26",
+    "target_digest": "db697bc186759da6cacadb9628c180e0ef62787bf67f051d2e6c21e4c2915490"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pang Ern"
+    ],
+    "locator": "Pang Ern, OEIS A395338, revision forty one, lines two through five, the initial twenty entries through the last printed prime.",
+    "path": "README.md",
+    "prior_credit": "Pang Ern listed the twenty terms in revision eighteen. M. F. Hasler clarified the allowed order and excluded padded endings. Giovanni Resta tabulated the related sequence of Patrick De Geest.",
+    "revision": "0ebdeec89ab9b9f4695ae3c19042a5a479baa9c1",
+    "sha256": "85ca410572ec415e270e3eeef543f5cf0f5d06824a5fcc251180018339174c26"
+  },
+  "source_digest": "85ca410572ec415e270e3eeef543f5cf0f5d06824a5fcc251180018339174c26",
+  "sources": {
+    "README.md": {
+      "sha256": "85ca410572ec415e270e3eeef543f5cf0f5d06824a5fcc251180018339174c26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Prime.Defs\n\ndef pangSplitPrime (p : ℕ) : Prop :=\n  Nat.Prime p ∧ ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a ^ 2 ≠ b ^ 2 ∧\n    p ^ 2 = a ^ 2 * 10 ^ (Nat.digits 10 (b ^ 2)).length + b ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p ≤ 109860000049 →\n    (pangSplitPrime p ↔ p ∈ [7, 13, 19, 41, 223, 487, 1201, 1301, 18493, 32009,\n      110237, 282001, 1039681, 2380531, 96799849, 1012639687, 4999900001,\n      19976430247, 20544050201, 109860000049])\n",
+    "state": "preparing",
+    "target_digest": "db697bc186759da6cacadb9628c180e0ef62787bf67f051d2e6c21e4c2915490"
+  },
+  "target_id": "proposition"
+}
